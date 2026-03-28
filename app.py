@@ -36,6 +36,13 @@ def buscar_nfs(app_key, app_secret, data_inicial):
     todas_nfs = []
     for nf in nfs:
         numero_nf = nf.get('ide', {}).get('nNF')
+        
+        # lstrip em numero_nf para remover zeros à esquerda, se existirem
+        if numero_nf:
+            numero_nf = numero_nf.lstrip('0')
+        else:
+            numero_nf = "N/A"
+
         cnpj_cpf = nf.get('nfDestInt', {}).get('cnpj_cpf')
         todas_nfs.append((cnpj_cpf, numero_nf))
     return todas_nfs
